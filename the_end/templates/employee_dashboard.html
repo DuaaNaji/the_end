@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleM.css') }}">
+</head>
+<body class="employee-dashboard">
+    <div class="container">
+        <h1>Welcome, {{ name }}</h1>
+        <div class="dashboard-cards">
+            <div class="card">📦 Orders: {{ total_orders }}</div>
+            <div class="card">💰 Today's Sales: ${{ today_sales }}</div>
+            <div class="card">⚠ Low Stock Products: {{ low_stock }}</div>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('emp_products') }}" class="btn">📱 Manage Products</a>
+            <a href="{{ url_for('view_orders') }}" class="btn">📦 Manage Orders</a>
+            <a href="{{ url_for('emp_manage_sales') }}" class="btn">💰 Manage Sales</a>
+        </div>
+    </div>
+</body>
+</html>

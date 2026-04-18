@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      height: 100%;
+      background-color: #f9f9f9;
+    }
+    .top-bar {
+      width: 100%;
+      background-color: #061a40;
+      color: #F4E9CD;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60px;
+      gap: 40px;
+    }
+    .top-bar a {
+      color: #F4E9CD;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .top-bar a:hover {
+      text-decoration: underline;
+    }
+    .background-image {
+      background-image: url('/static/images/hero-techstore.jpg');
+      background-size: cover;
+      background-position: center;
+      width: 100%;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .welcome-box {
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 600px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+    .welcome-box h1 {
+      font-size: 32px;
+      color: #1a237e;
+    }
+    .welcome-box p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 10px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 60px;
+      margin-bottom: 20px;
+      color: #061a40;
+    }
+    .product-section {
+      max-width: 100%;
+      margin: 0 auto 50px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      overflow-x: auto;
+      padding: 20px;
+      flex-wrap: nowrap;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .product-card h3 {
+      font-size: 20px;
+      margin: 10px 0 5px;
+    }
+    .product-card p {
+      color: #777;
+      margin-bottom: 10px;
+    }
+    .product-card .price {
+      color: #1a237e;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .product-card button {
+      background-color: #061a40;
+      color: #F4E9CD;
+      border: none;
+      padding: 10px 20px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .product-card button:hover {
+      background-color: #0b2a6c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔷 Top Navigation Bar -->
+  <div class="top-bar">
+    <a href="/">Home</a>
+    <a href="/account?cid={{ cid }}">Account</a>
+    <a href="/cart">MyCart</a>
+    <a href="/login" onclick="logout();">LogOut</a>
+  </div>
+
+  <!-- 🔷 Hero Section -->
+  <div class="background-image">
+    <div class="welcome-box">
+      <h1><i class="fas fa-user-check"></i> Welcome, {{ name }}!</h1>
+      <p>Ready to explore the latest in tech?</p>
+      <p>Your next favorite gadget is just a click away.</p>
+    </div>
+  </div>
+
+  <!-- 🔷 Smartphones & Tablets Section -->
+  <div class="section-title">Smartphones & Tablets</div>
+  <div class="product-section">
+    <div class="product-card" data-id="301">
+      <img src="{{ url_for('static', filename='images/iphone14.jpg') }}" alt="iPhone 14">
+      <h3>iPhone 14</h3>
+      <p>Stunning display and smooth performance</p>
+      <div class="price">$1200.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="307">
+      <img src="{{ url_for('static', filename='images/galaxy-s25.jpeg') }}" alt="Samsung Galaxy S25">
+      <h3>Galaxy S25 Ultra</h3>
+      <p>Pro-grade camera and immersive screen</p>
+      <div class="price">$1300.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="306">
+      <img src="{{ url_for('static', filename='images/ipad-pro.jpeg') }}" alt="iPad Pro">
+      <h3>iPad Pro</h3>
+      <p>Powerful tablet with M2 chip</p>
+      <div class="price">$999.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="308">
+      <img src="{{ url_for('static', filename='images/pixel-8pro.jpg') }}" alt="Google Pixel 8 Pro">
+      <h3>Pixel 8 Pro</h3>
+      <p>Smart, fast, and built with Google AI</p>
+      <div class="price">$1199.00</div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- 🔷 Laptops Section -->
+  <div class="section-title">Laptops</div>
+  <div class="product-section">
+    <div class="product-card" data-id="302">
+      <img src="{{ url_for('static', filename='images/dell-xps13.jpg') }}" alt="Dell XPS 13">
+      <h3>Dell XPS 13</h3>
+      <p>Compact and premium ultrabook</p>
+      <div class="price">$1500.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="305">
+      <img src="{{ url_for('static', filename='images/hp-pavilion.jpeg') }}" alt="HP Pavilion">
+      <h3>HP Pavilion</h3>
+      <p>Everyday performance at great value</p>
+      <div class="price">$1100.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="317">
+      <img src="{{ url_for('static', filename='images/macbook-pro.jpg') }}" alt="MacBook Pro">
+      <h3>MacBook Pro M2</h3>
+      <p>Powerhouse for creators and developers</p>
+      <div class="price">$1999.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="318">
+      <img src="{{ url_for('static', filename='images/lenovo-legion.jpeg') }}" alt="Lenovo Legion">
+      <h3>Lenovo Legion 5</h3>
+      <p>Ultimate gaming and multitasking</p>
+      <div class="price">$1349.00</div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- 🔷 TVs Section -->
+  <div class="section-title">TVs</div>
+  <div class="product-section">
+    <div class="product-card" data-id="303">
+      <img src="{{ url_for('static', filename='images/samsung-tv.jpeg') }}" alt="Samsung TV">
+      <h3>Samsung TV 55"</h3>
+      <p>Crystal clear 4K UHD experience</p>
+      <div class="price">$900.00</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="314">
+      <img src="{{ url_for('static', filename='images/lg-oled.jpeg') }}" alt="LG OLED">
+      <h3>LG OLED CX</h3>
+      <p>Perfect blacks, stunning colors</p>
+      <div class="price">$1299.99</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="315">
+      <img src="{{ url_for('static', filename='images/sony-bravia.jpg') }}" alt="Sony Bravia">
+      <h3>Sony Bravia X90J</h3>
+      <p>Ultra-smooth motion and clarity</p>
+      <div class="price">$1199.99</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="316">
+      <img src="{{ url_for('static', filename='images/hisense-tv.jpeg') }}" alt="Hisense TV">
+      <h3>Hisense ULED 4K</h3>
+      <p>Great performance on a budget</p>
+      <div class="price">$599.99</div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- 🔷 Accessories Section -->
+  <div class="section-title">Accessories</div>
+  <div class="product-section">
+    <div class="product-card" data-id="319">
+      <img src="{{ url_for('static', filename='images/charger.jpg') }}" alt="Smart full Apple magnatic charger">
+      <h3>Smart full Apple magnatic charger</h3>
+      <p>Powerful & stylish design</p>
+      <div class="price">$199.99</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="310">
+      <img src="{{ url_for('static', filename='images/galaxy-buds.png') }}" alt="Galaxy Buds Pro">
+      <h3>Galaxy Buds Pro</h3>
+      <p>Crisp sound & comfort</p>
+      <div class="price">$199.99</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="320">
+      <img src="{{ url_for('static', filename='images/smartwatch.jpg') }}" alt="Smartwatch Z3">
+      <h3>Smartwatch Z3</h3>
+      <p>Fitness tracking & alerts</p>
+      <div class="price">$149.99</div>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product-card" data-id="312">
+      <img src="{{ url_for('static', filename='images/usb-c-hub.jpg') }}" alt="USB-C Hub">
+      <h3>USB-C Hub</h3>
+      <p>Expand your laptop ports</p>
+      <div class="price">$39.99</div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+<script>
+  // Store cid in localStorage after login (IMPORTANT)
+  localStorage.setItem('cid', '{{ cid }}');
+
+  function logout() {
+    localStorage.removeItem('cid');
+    localStorage.removeItem('cart');
+  }
+
+  document.querySelectorAll('.product-card button').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      const id = card.getAttribute('data-id');
+      const name = card.querySelector('h3').innerText;
+      const price = card.querySelector('.price').innerText.replace('$', '');
+      const image = card.querySelector('img').getAttribute('src');
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingIdx = cart.findIndex(item => item.id == id);
+      if (existingIdx > -1) {
+        cart[existingIdx].quantity = (cart[existingIdx].quantity || 1) + 1;
+      } else {
+        cart.push({ id, name, price, image, quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(name + " added to cart!");
+    });
+  });
+  localStorage.setItem('cid', '{{ cid }}');
+</script>
+</body>
+</html>

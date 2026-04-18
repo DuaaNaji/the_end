@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleM.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Order #{{ order.Or_ID }} Details</h1>
+        <p><strong>Status:</strong> {{ order.Order_Status }}</p>
+        <p><strong>Date:</strong> {{ order.Order_Date }}</p>
+        <p><strong>Customer:</strong> {{ order.CustomerName }}</p>
+        <p><strong>Employee:</strong> {{ order.EmployeeName }}</p>
+
+        <h3>Items</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.P_Name }}</td>
+                    <td>{{ item.Quantity }}</td>
+                    <td>{{ item.Unit_Price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ url_for('view_orders') }}" class="back-link">← Back to Orders</a>
+    </div>
+</body>
+</html>

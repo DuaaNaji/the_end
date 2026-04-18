@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <title>Sales Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleM.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/sales-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #84d4ff;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 30px;
+            color: #ffd700;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background-color: white;
+            color: black;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        h3 {
+            margin-top: 40px;
+            color: #00ffd0;
+        }
+
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 15px;
+            height: 250px;
+            margin: 40px auto 20px auto;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            max-width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .bar {
+            position: relative;
+            width: 50px;
+            background-color: #007bff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            border-radius: 5px;
+            transition: height 0.3s ease;
+        }
+
+        .bar .label {
+            position: absolute;
+            bottom: -25px;
+            font-size: 12px;
+            color: #000;
+            transform: rotate(-45deg);
+            width: 60px;
+            text-align: center;
+        }
+
+        .bar .value {
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 Sales Management</h1>
+
+    <h2>💵 Total Sales</h2>
+    <p>Total Revenue: ${{ "%.2f"|format(total_sales or 0) }}</p>
+
+    <h2>📅 Daily Sales</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Daily Revenue</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in daily_sales %}
+        <tr>
+            <td>{{ row['Order_Date'] }}</td>
+            <td>${{ "%.2f"|format(row['DailyRevenue'] or 0) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>📆 Monthly Sales</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Month</th>
+            <th>Monthly Revenue</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in monthly_sales %}
+        <tr>
+            <td>{{ row['Month'] }}</td>
+            <td>${{ "%.2f"|format(row['MonthlyRevenue'] or 0) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <canvas id="dailyChart" width="400" height="200"></canvas>
+    <canvas id="monthlyChart" width="400" height="200"></canvas>
+
+    <script>
+        const dailyLabels = {{ daily_sales | map(attribute='Order_Date') | list | tojson }};
+        const dailyValues = {{ daily_sales | map(attribute='DailyRevenue') | list | tojson }};
+
+        const monthlyLabels = {{ monthly_sales | map(attribute='Month') | list | tojson }};
+        const monthlyValues = {{ monthly_sales | map(attribute='MonthlyRevenue') | list | tojson }};
+
+        new Chart(document.getElementById('dailyChart'), {
+            type: 'bar',
+            data: {
+                labels: dailyLabels,
+                datasets: [{
+                    label: 'Daily Revenue',
+                    data: dailyValues,
+                    backgroundColor: '#4dc9f6'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Daily Sales'
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('monthlyChart'), {
+            type: 'bar',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Monthly Revenue',
+                    data: monthlyValues,
+                    backgroundColor: '#f67019'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Monthly Sales'
+                    }
+                }
+            }
+        });
+    </script>
+
+    <a href="{{ url_for('employee_dashboard') }}" class="btn">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

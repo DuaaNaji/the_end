@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Returned Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleM.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>↩ Returned Products</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Return ID</th>
+                    <th>Product Name</th>
+                    <th>Return Date</th>
+                    <th>Reason</th>
+                    <th>Supplier</th>
+                    <th>Customer</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in returned_list %}
+                <tr>
+                    <td>{{ item.Ret_ID }}</td>
+                    <td>{{ item.P_Name }}</td>
+                    <td>{{ item.Ret_Date }}</td>
+                    <td>{{ item.Reason }}</td>
+                    <td>{{ item.Supplier_Name }}</td>
+                    <td>{{ item.Customer_Name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">🔙 Back to Dashboard</a>
+    </div>
+</body>
+</html>

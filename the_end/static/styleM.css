@@ -1,0 +1,181 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url("bgimage.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #add2d8;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.welcome {
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background-color: transparent;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    transition: transform 0.2s ease;
+    color: #a6d2dd;
+    max-width: 250px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border-color: white;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    margin: 5px;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn.delete {
+    background-color: #dc3545;
+}
+
+.btn.delete:hover {
+    background-color: #c82333;
+}
+
+.btn.edit {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #1e7e34;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn.edit:hover {
+    background-color: #218838;
+    color: white;
+}
+
+/* Table */
+table {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.97);
+    color: #000;
+    margin-top: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Forms */
+form {
+    max-width: 400px;
+    margin: auto;
+    background-color: rgba(47, 82, 136, 0.97);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+form input, form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+form input {
+    background-color: #f0f0f0;
+}
+
+form button {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #218838;
+}
+
+/* Back Link */
+a.back-link {
+    color: white;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.actions {
+    margin-top: 50px;
+    text-align: center;
+}
+
+form label[for="emp_type"],
+form select[name="emp_type"] {
+    text-shadow: none;
+    color: #000; 
+    font-weight: bold;
+}
+
+canvas {
+    margin-top: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+body.employee-dashboard {
+    background: url("employee-bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+}

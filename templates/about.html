@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | TechStore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url("{{ url_for('static', filename='images/bg-about.gif') }}");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .navbar {
+      background-color: #468189;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .navbar li {
+      display: inline;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      color: #031926;
+      font-size: 42px;
+      margin-top: 50px;
+    }
+
+    #para {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      font-size: 18px;
+      color: #333;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease-in-out;
+    }
+
+    #para:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #031926;
+      color: #ffffff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/signup">SignUp now!</a></li>
+    </ul>
+  </div>
+
+  <p id="para">
+    Welcome to <strong>TechStore</strong> — your go-to destination for the latest in electronic gadgets. 
+    From smartphones and laptops to accessories and smart devices, we bring you trusted products at unbeatable prices.
+    At TechStore, we are passionate about technology and customer satisfaction. 
+    We strive to deliver quality, speed, and a seamless shopping experience tailored to your modern lifestyle.
+  </p>
+
+  <footer>&copy; 2025 TechStore — All rights reserved.</footer>
+
+</body>
+</html>

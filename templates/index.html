@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechStore | Ecommerce Website Design</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-content">
+      <div class="nav-buttons">
+        <a href="/signup" class="nav-btn">Signup</a>
+        <a href="/login" class="nav-btn">Login</a>
+        <a href="/about" class="nav-btn">About</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="techstore-banner">
+    <img src="{{ url_for('static', filename='images/techstore.jpeg') }}" alt="TechStore Banner" />
+  </div>
+
+  <!-- BRANDS - MARQUEE STYLE -->
+<div class="brands-marquee">
+  <div class="marquee-track">
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/apple-logo.png') }}" alt="Apple Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/samsung.png') }}" alt="Samsung Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/lg-logo.png') }}" alt="LG Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/hp-logo.png') }}" alt="HP Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/dell-logo.png') }}" alt="DELL Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/acer_logo.png') }}" alt="Acer Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/Canon_logo.png') }}" alt="Canon Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/Nikon-Logo.png') }}" alt="Nikon Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/Lenovo-Logo.png') }}" alt="Lenovo Logo" /></div>
+
+    <!-- Duplicated for smooth marquee -->
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/apple-logo.png') }}" alt="Apple Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/samsung.png') }}" alt="Samsung Logo" /></div>
+    <div class="marquee-logo"><img src="{{ url_for('static', filename='images/lg-logo.png') }}" alt="LG Logo" /></div>
+  </div>
+</div>
+
+  <div class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="footer-col-2">
+          <img src="{{ url_for('static', filename='images/colored-logo (1).png') }}" alt="TechStore Logo" />
+          <p>From smartphones to laptops, TechStore brings modern devices that combine performance, reliability, and affordability — designed to fit your lifestyle and your budget.</p>
+        </div>
+        <div class="footer-col-3">
+          <h3>Follow Us</h3>
+          <ul><li>Facebook</li><li>Twitter</li><li>Instagram</li><li>Youtube</li></ul>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">© 2025 - TechStore</p>
+    </div>
+  </div>
+</body>
+</html>
